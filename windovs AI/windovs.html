@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Windows 13 AI OS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+ --accent:#00e5ff;
+ --bg:#0b0b0f;
+ --glass:rgba(18,18,25,.85);
+ --border:rgba(255,255,255,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI}
+body{background:var(--bg);color:white;overflow:hidden}
+
+/* DESKTOP */
+#desktop{
+ position:fixed;inset:0;
+ background:url("https://images.unsplash.com/photo-1635324740263-22879555c82c?q=80&w=1920") center/cover;
+ padding:20px;display:flex;gap:25px
+}
+.icon{
+ width:90px;text-align:center;cursor:pointer
+}
+.icon i{font-size:42px;color:var(--accent)}
+.icon span{font-size:12px}
+
+/* WINDOW */
+.window{
+ position:absolute;top:80px;left:120px;
+ width:850px;height:520px;
+ background:var(--glass);
+ backdrop-filter:blur(40px);
+ border-radius:16px;
+ border:1px solid var(--border);
+ display:none;flex-direction:column;
+ z-index:100
+}
+.win-header{
+ height:45px;display:flex;justify-content:space-between;
+ align-items:center;padding:0 15px;
+ background:rgba(255,255,255,.05);
+ cursor:move
+}
+.win-body{flex:1;padding:15px;overflow:auto}
+
+/* TASKBAR */
+#taskbar{
+ position:fixed;bottom:0;left:0;right:0;height:50px;
+ background:rgba(10,10,15,.9);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 15px;border-top:1px solid var(--border)
+}
+.task-btn{cursor:pointer;padding:8px}
+
+/* AI PANEL */
+#ai-panel{
+ position:fixed;right:-420px;top:15px;bottom:65px;width:400px;
+ background:rgba(15,15,20,.95);
+ border:1px solid var(--accent);
+ border-radius:20px;
+ padding:20px;
+ display:flex;flex-direction:column;
+ transition:.5s;z-index:9999
+}
+#ai-panel.active{right:15px}
+.ai-chat{flex:1;overflow:auto;margin-bottom:12px}
+.msg{padding:10px 14px;border-radius:12px;font-size:13px;margin-bottom:10px;max-width:85%}
+.bot{background:rgba(0,229,255,.15)}
+.user{background:rgba(255,255,255,.08);margin-left:auto}
+</style>
+</head>
+
+<body>
+
+<!-- DESKTOP -->
+<div id="desktop">
+ <div class="icon" ondblclick="OS.open('explorer')">
+  <i class="fa-solid fa-folder-tree"></i><span>Explorer</span>
+ </div>
+ <div class="icon" ondblclick="OS.open('settings')">
+  <i class="fa-solid fa-gear"></i><span>Settings</span>
+ </div>
+ <div class="icon" ondblclick="OS.open('notes')">
+  <i class="fa-solid fa-note-sticky"></i><span>Notes</span>
+ </div>
+ <div class="icon" ondblclick="OS.toggleAI()">
+  <i class="fa-solid fa-robot"></i><span>AI Copilot</span>
+ </div>
+</div>
+
+<!-- EXPLORER -->
+<div id="win-explorer" class="window">
+ <div class="win-header" onmousedown="OS.drag(event)">
+  <b>Explorer</b>
+  <span onclick="OS.close('explorer')">✕</span>
+ </div>
+ <div class="win-body" id="explorer-body"></div>
+</div>
+
+<!-- SETTINGS -->
+<div id="win-settings" class="window">
+ <div class="win-header" onmousedown="OS.drag(event)">
+  <b>Settings</b>
+  <span onclick="OS.close('settings')">✕</span>
+ </div>
+ <div class="win-body">
+  <button onclick="OS.setTheme()">Accent rangni o‘zgartir</button>
+ </div>
+</div>
+
+<!-- NOTES -->
+<div id="win-notes" class="window">
+ <div class="win-header" onmousedown="OS.drag(event)">
+  <b>Notes</b>
+  <span onclick="OS.close('notes')">✕</span>
+ </div>
+ <textarea id="notes" style="width:100%;height:100%;background:transparent;color:white;border:none"></textarea>
+</div>
+
+<!-- AI -->
+<div id="ai-panel">
+ <b style="color:var(--accent)">Windows AI</b>
+ <div class="ai-chat" id="ai-chat">
+  <div class="msg bot">Salom! Men tizimni boshqaraman.</div>
+ </div>
+ <input id="ai-input" placeholder="Buyruq yoz..."
+  onkeypress="if(event.key==='Enter')AI.send()">
+</div>
+
+<!-- TASKBAR -->
+<div id="taskbar">
+ <div class="task-btn" onclick="OS.toggleAI()">🤖</div>
+ <div id="clock"></div>
+</div>
+
+<script>
+/* CORE OS */
+const OS={
+ z:200,
+ open(id){
+  const w=document.getElementById("win-"+id);
+  if(!w)return;
+  w.style.display="flex";
+  w.style.zIndex=++this.z;
+  if(id==="explorer")this.renderFiles();
+ },
+ close(id){document.getElementById("win-"+id).style.display="none"},
+ toggleAI(){document.getElementById("ai-panel").classList.toggle("active")},
+ setTheme(){
+  document.documentElement.style.setProperty("--accent",
+   "#"+Math.floor(Math.random()*16777215).toString(16))
+ },
+ drag(e){
+  const w=e.target.closest(".window");
+  this.z++;w.style.zIndex=this.z;
+  let ox=e.clientX-w.offsetLeft,oy=e.clientY-w.offsetTop;
+  document.onmousemove=ev=>{
+   w.style.left=ev.clientX-ox+"px";
+   w.style.top=ev.clientY-oy+"px";
+  };
+  document.onmouseup=()=>document.onmousemove=null;
+ },
+ files:["AI.txt","Project","Data.csv"],
+ renderFiles(){
+  const b=document.getElementById("explorer-body");
+  b.innerHTML="";
+  this.files.forEach(f=>{
+   b.innerHTML+=`<div>${f}</div>`;
+  })
+ }
+};
+
+/* AI ENGINE */
+const AI={
+ memory:JSON.parse(localStorage.getItem("mem")||"{}"),
+ save(){localStorage.setItem("mem",JSON.stringify(this.memory))},
+ think(cmd){
+  cmd=cmd.toLowerCase();
+  if(cmd.includes("explorer")){OS.open("explorer");return"Explorer ochildi";}
+  if(cmd.includes("settings")){OS.open("settings");return"Settings ochildi";}
+  if(cmd.includes("rang")){OS.setTheme();return"Rang yangilandi";}
+  if(cmd.startsWith("eslab qol")){
+   this.memory.note=cmd.replace("eslab qol","");
+   this.save();return"Eslab qoldim";
+  }
+  if(cmd.includes("xotira"))return JSON.stringify(this.memory);
+  if(cmd.includes("yop")){document.querySelectorAll(".window").forEach(w=>w.style.display="none");return"Barchasi yopildi";}
+  return"Buyruq bajarilmadi";
+ },
+ send(){
+  const i=document.getElementById("ai-input");
+  if(!i.value)return;
+  const chat=document.getElementById("ai-chat");
+  chat.innerHTML+=`<div class="msg user">${i.value}</div>`;
+  const res=this.think(i.value);
+  setTimeout(()=>chat.innerHTML+=`<div class="msg bot">${res}</div>`,300);
+  i.value="";
+ }
+};
+
+/* CLOCK */
+setInterval(()=>{
+ document.getElementById("clock").innerText=
+ new Date().toLocaleTimeString([],{
+  hour:"2-digit",minute:"2-digit"
+ });
+},1000);
+</script>
+
+</body>
+</html>

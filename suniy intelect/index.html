@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Mahalliy Sunʼiy Intellekt Chat</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #cce3f6, #f6f7fb); color: #333; transition: 0.3s; }
+    body.dark { background: #121212; color: #f1f1f1; }
+    #chatbox { width: 80%; max-width: 600px; margin: 20px auto; background: #ffffff; padding: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: 0.3s; }
+    body.dark #chatbox { background: #1e1e1e; }
+    #messages { height: 400px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; border-radius: 8px; background:#fdfdfd; display: flex; flex-direction: column; }
+    body.dark #messages { background: #2a2a2a; border-color: #444; }
+    .msg { margin: 6px 0; padding: 10px 14px; border-radius: 10px; max-width: 70%; line-height: 1.4; }
+    .user { background: #d1e7dd; align-self: flex-end; }
+    .ai { background: #ececec; align-self: flex-start; }
+    body.dark .user { background: #2d4d3b; }
+    body.dark .ai { background: #3a3a3a; }
+    .speak-btn { background: none; border: none; cursor: pointer; font-size: 16px; margin-left: 8px; }
+    .image-preview { margin-top: 5px; max-width: 200px; border-radius: 8px; }
+    #inputbox { display: flex; gap: 5px; margin-top: 5px; }
+    #userInput { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
+    #sendBtn, #micBtn, #clearBtn, #saveBtn, #themeBtn { padding: 10px 15px; border: none; background: #0d6efd; color: white; border-radius: 8px; cursor: pointer; font-size: 15px; }
+    #sendBtn:hover, #micBtn:hover, #clearBtn:hover, #saveBtn:hover, #themeBtn:hover { background: #0b5ed7; }
+    #header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    #clock { font-size: 14px; color: #666; }
+  </style>
+</head>
+<body>
+  <div id="chatbox">
+    <div id="header-bar">
+      <h2>🤖 Mahalliy AI Chat</h2>
+      <div id="clock">--:--</div>
+    </div>
+
+    <div id="messages"></div>
+
+    <div id="inputbox">
+      <input type="text" id="userInput" placeholder="So‘zingizni yozing..." />
+      <button id="micBtn">🎤</button>
+      <button id="sendBtn">Yuborish</button>
+    </div>
+
+    <div style="margin-top:10px; text-align:center;">
+      <button id="clearBtn">🧹 Tozalash</button>
+      <button id="saveBtn">💾 Saqlash</button>
+      <button id="themeBtn">🌗 Tema</button>
+    </div>
+  </div>
+
+  <script>
+    const messagesDiv = document.getElementById('messages');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const micBtn = document.getElementById('micBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const themeBtn = document.getElementById('themeBtn');
+    const clock = document.getElementById('clock');
+
+    // Soatni yangilash
+    setInterval(() => {
+      const now = new Date();
+      clock.textContent = now.toLocaleTimeString();
+    }, 1000);
+
+    // Tema almashtirish
+    themeBtn.onclick = () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    };
+
+    // Oldingi temani tiklash
+    if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+
+    // Ovozli yozish
+    micBtn.onclick = () => {
+      const rec = new webkitSpeechRecognition() || new SpeechRecognition();
+      rec.lang = "uz-UZ";
+      rec.start();
+      rec.onresult = (e) => {
+        userInput.value = e.results[0][0].transcript;
+      };
+    };
+
+    // Chatni tozalash
+    clearBtn.onclick = () => {
+      messagesDiv.innerHTML = "";
+      addMessage("🧹 Chat tozalandi!", "ai");
+    };
+
+    // Chatni fayl sifatida saqlash
+    saveBtn.onclick = () => {
+      const text = [...messagesDiv.querySelectorAll(".msg")].map(msg => msg.textContent).join("\n");
+      const blob = new Blob([text], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "chat.txt";
+      a.click();
+    };
+
+    function addMessage(text, sender) {
+      const msg = document.createElement('div');
+      msg.classList.add('msg', sender);
+
+      const span = document.createElement('span');
+      span.textContent = text;
+      msg.appendChild(span);
+
+      if (sender === 'ai') {
+        const speakBtn = document.createElement('button');
+        speakBtn.classList.add('speak-btn');
+        speakBtn.innerHTML = '🔊';
+        speakBtn.onclick = () => speakText(text);
+        msg.appendChild(speakBtn);
+      }
+
+      messagesDiv.appendChild(msg);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function speakText(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'uz-UZ';
+      speechSynthesis.speak(utterance);
+    }
+
+    // Javob generatsiyasi
+    async function aiResponse(userText) {
+      const lower = userText.toLowerCase();
+
+      if (lower.includes("salom")) return { text: "Salom! Bugun kayfiyatingiz qanday?" };
+      if (lower.includes("yaxshi")) return { text: "Zo‘r! 😊 Men ham xursandman." };
+      if (lower.includes("hazil")) return { text: "😂 Hazil: Kompyuter nega sovuq? Chunki uning oynasi ochiq edi!" };
+      if (lower.includes("vaqt")) return { text: "⏰ Hozirgi vaqt: " + new Date().toLocaleTimeString() };
+      if (!isNaN(userText)) return { text: "Siz kiritgan sonning kvadrati: " + (Number(userText) ** 2) };
+
+      return { text: "Men hali o‘rganayapman, ammo sizning so‘zingiz menga yoqdi 😄" };
+    }
+
+    // Yozilayotgan animatsiya
+    async function typingEffect(text) {
+      const msg = document.createElement('div');
+      msg.classList.add('msg', 'ai');
+      const span = document.createElement('span');
+      msg.appendChild(span);
+      messagesDiv.appendChild(msg);
+
+      for (let i = 0; i < text.length; i++) {
+        span.textContent = text.slice(0, i + 1);
+        await new Promise(res => setTimeout(res, 30));
+      }
+      const speakBtn = document.createElement('button');
+      speakBtn.classList.add('speak-btn');
+      speakBtn.innerHTML = '🔊';
+      speakBtn.onclick = () => speakText(text);
+      msg.appendChild(speakBtn);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+      addMessage(text, 'user');
+      userInput.value = '';
+      addMessage("⏳ AI yozmoqda...", 'ai');
+      setTimeout(async () => {
+        const last = messagesDiv.lastChild;
+        last.remove(); // "yozmoqda" ni o‘chirish
+        const reply = await aiResponse(text);
+        await typingEffect(reply.text);
+      }, 700);
+    }
+
+    sendBtn.onclick = sendMessage;
+    userInput.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/*================ TASKBAR ================*/
+#taskbar{
+  position:fixed;bottom:0;left:0;width:100%;height:60px;
+  background:rgba(30,30,30,0.75);
+  backdrop-filter:blur(25px);
+  display:flex;align-items:center;
+  padding:0 18px;
+  gap:18px;
+  box-shadow:0 -4px 12px rgba(0,0,0,0.45);
+  border-top:1px solid rgba(255,255,255,0.08);
+  z-index:1000;
+}
+
+/* START BUTTON */
+#start-btn{
+  width:44px;height:44px;
+  background:rgba(255,255,255,0.06);
+  border-radius:10px;
+  display:flex;justify-content:center;align-items:center;
+  cursor:pointer;transition:0.25s;
+}
+#start-btn:hover{
+  background:rgba(255,255,255,0.18);
+  transform:scale(1.05);
+}
+
+/* SEARCH PANEL (Windows 11 uslubi) */
+#search-box{
+  height:44px;width:260px;
+  background:rgba(255,255,255,0.12);
+  border-radius:10px;
+  display:flex;align-items:center;
+  padding:0 12px;
+  cursor:pointer;
+  transition:0.2s;
+}
+#search-box:hover{
+  background:rgba(255,255,255,0.18);
+}
+
+.search-icon{
+  width:20px;opacity:0.8;filter:invert(1);
+}
+#search-text{
+  margin-left:10px;
+  color:#fff;opacity:0.85;
+  font-size:15px;
+}
+.sparkle{
+  font-size:20px;margin-left:auto;color:#fff;
+}
+
+/* APPS ON TASKBAR */
+#taskbar-apps{
+  display:flex;gap:12px;
+}
+.app{
+  width:44px;height:44px;
+  background:rgba(255,255,255,0.06);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:0.25s;
+}
+.app:hover{
+  background:rgba(255,255,255,0.18);
+  transform:scale(1.08);
+}
+.app img{
+  width:24px;
+}
+
+/* CLOCK */
+#clock{
+  margin-left:auto;
+  color:white;
+  font-size:15px;
+  opacity:0.8;
+}

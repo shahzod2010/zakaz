@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURAL TITAN OS V9 - PERSISTENT AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon: #00f2ff;
+            --purple: #bc13fe;
+            --glass: rgba(10, 10, 20, 0.95);
+            --border: 1px solid rgba(0, 242, 255, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
+        h1, h2, h3, .orbitron { font-family: 'Orbitron', sans-serif; }
+
+        body {
+            height: 100vh; width: 100vw; overflow: hidden;
+            background: #000 url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920') no-repeat center center / cover;
+            color: #fff; user-select: none;
+        }
+
+        /* Desktop Area */
+        #desktop { position: absolute; inset: 0; padding: 30px; z-index: 5; display: flex; flex-direction: column; flex-wrap: wrap; gap: 15px; align-content: flex-start; }
+        
+        .icon {
+            width: 95px; height: 105px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; cursor: pointer;
+            border-radius: 12px; transition: 0.2s; border: 1px solid transparent;
+            text-align: center; padding: 5px;
+        }
+        .icon:hover { background: rgba(0, 242, 255, 0.1); border: var(--border); box-shadow: 0 0 15px rgba(0,242,255,0.2); }
+        .icon i { font-size: 38px; margin-bottom: 8px; filter: drop-shadow(0 0 5px var(--neon)); transition: 0.3s; }
+        .icon:active i { transform: scale(0.9); }
+        .icon span { font-size: 11px; font-weight: 500; text-shadow: 0 2px 4px #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
+
+        /* Windows System */
+        .win {
+            position: absolute; background: var(--glass); border: var(--border);
+            border-radius: 12px; display: none; flex-direction: column;
+            z-index: 100; box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+            backdrop-filter: blur(25px); overflow: hidden;
+            animation: winOpen 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes winOpen { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .win.maximized { top: 0 !important; left: 0 !important; width: 100vw !important; height: calc(100vh - 50px) !important; border-radius: 0; }
+
+        .win-h { height: 45px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between; padding: 0 15px; cursor: move; }
+        .win-title { font-size: 13px; font-weight: 700; color: var(--neon); letter-spacing: 1px; text-transform: uppercase; }
+        .win-ctrl { display: flex; gap: 10px; }
+        .win-dot { width: 14px; height: 14px; border-radius: 50%; cursor: pointer; border: none; transition: 0.2s; }
+        .win-dot:hover { transform: scale(1.2); }
+
+        .win-b { flex: 1; position: relative; background: #000; }
+        .app-iframe { width: 100%; height: 100%; border: none; background: #fff; }
+
+        /* AI Chat App */
+        .ai-body { display: flex; flex-direction: column; height: 100%; background: #05050a; padding: 15px; }
+        #ai-ms { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+        .ai-msg { padding: 10px 15px; border-radius: 15px; max-width: 85%; font-size: 14px; line-height: 1.4; }
+        .ai-bot { background: rgba(0,242,255,0.1); border: 1px solid var(--neon); align-self: flex-start; color: #fff; }
+        .ai-user { background: var(--purple); align-self: flex-end; color: #fff; }
+        .ai-input-area { display: flex; gap: 10px; padding-top: 10px; border-top: 1px solid #222; }
+        .ai-input-area input { flex: 1; background: #111; border: 1px solid #333; color: #fff; padding: 12px; border-radius: 8px; outline: none; }
+        .ai-input-area input:focus { border-color: var(--neon); }
+
+        /* App Store Grid */
+        .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 20px; padding: 25px; }
+        .app-card { background: rgba(255,255,255,0.03); border: 1px solid #333; padding: 20px; border-radius: 15px; text-align: center; transition: 0.3s; }
+        .app-card:hover { border-color: var(--neon); background: rgba(0,242,255,0.05); transform: translateY(-5px); }
+        .app-card i { font-size: 40px; margin-bottom: 12px; }
+        .app-card h4 { font-size: 14px; margin-bottom: 10px; color: #eee; }
+        .app-card button { width: 100%; background: var(--neon); border: none; padding: 8px; border-radius: 6px; cursor: pointer; font-weight: 700; color: #000; transition: 0.2s; }
+        .app-card button.installed { background: #333; color: #888; cursor: default; }
+
+        /* Taskbar */
+        #taskbar { position: fixed; bottom: 0; left: 0; right: 0; height: 50px; background: rgba(0,0,0,0.9); border-top: 1px solid #222; display: flex; align-items: center; padding: 0 20px; z-index: 10001; }
+        .start-btn { width: 40px; height: 40px; background: var(--neon); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px var(--neon); cursor: pointer; color: #000; font-size: 20px; }
+
+        #clock { margin-left: auto; font-family: 'Orbitron'; font-size: 14px; color: var(--neon); letter-spacing: 1px; }
+
+        /* Context Menu */
+        #ctx { position: absolute; display: none; z-index: 99999; background: #0a0a10; border: 1px solid #333; border-radius: 8px; width: 200px; padding: 5px; box-shadow: 0 10px 30px #000; }
+        .ctx-i { padding: 10px 15px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 13px; border-radius: 5px; }
+        .ctx-i:hover { background: var(--neon); color: #000; }
+    </style>
+</head>
+<body>
+
+<div id="desktop">
+    <div class="icon" ondblclick="openApp('win-store')">
+        <i class="fa-solid fa-store" style="color:#ffbd2e"></i>
+        <span>App Store</span>
+    </div>
+    <div class="icon" ondblclick="openApp('win-ai')">
+        <i class="fa-solid fa-brain" style="color:var(--neon)"></i>
+        <span>Titan AI</span>
+    </div>
+</div>
+
+<div id="win-layer">
+    <div id="win-store" class="win" style="width:80%; height:80%; top:10%; left:10%;">
+        <div class="win-h" onmousedown="dragWin(event, 'win-store')">
+            <span class="win-title">Titan App Market</span>
+            <div class="win-ctrl">
+                <button class="win-dot" style="background:#ffbd2e" onclick="toggleMax('win-store')"></button>
+                <button class="win-dot" style="background:#ff5f56" onclick="closeApp('win-store')"></button>
+            </div>
+        </div>
+        <div class="win-b" style="overflow-y:auto;"><div class="store-grid" id="store-content"></div></div>
+    </div>
+
+    <div id="win-ai" class="win" style="width:450px; height:550px; top:15%; left:35%;">
+        <div class="win-h" onmousedown="dragWin(event, 'win-ai')">
+            <span class="win-title">Neural System Control</span>
+            <div class="win-ctrl"><button class="win-dot" style="background:#ff5f56" onclick="closeApp('win-ai')"></button></div>
+        </div>
+        <div class="win-b">
+            <div class="ai-body">
+                <div id="ai-ms">
+                    <div class="ai-msg ai-bot">Tizim tayyor. Ilovani o'chirish uchun masalan "Telegramni o'chir" deb yozing. Tiklash uchun "Googleni o'rnat" deb yozing.</div>
+                </div>
+                <div class="ai-input-area">
+                    <input type="text" id="ai-in" placeholder="Buyruqni kiriting..." onkeypress="if(event.key==='Enter') aiProcess()">
+                    <button onclick="aiProcess()" style="background:var(--neon); padding:0 15px; border-radius:5px; border:none; cursor:pointer;"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="ctx">
+    <div class="ctx-i" onclick="location.reload()"><i class="fa-solid fa-rotate"></i> Refresh</div>
+    <div class="ctx-i" onclick="openApp('win-store')"><i class="fa-solid fa-plus"></i> Add Apps</div>
+    <div class="ctx-i" onclick="alert('Neural Titan OS V9.0\nStatus: Secure')"><i class="fa-solid fa-info-circle"></i> OS Info</div>
+</div>
+
+<div id="taskbar">
+    <div class="start-btn" onclick="openApp('win-store')"><i class="fa-solid fa-ghost"></i></div>
+    <div id="clock">00:00:00</div>
+</div>
+
+<script>
+    let zIdx = 100;
+
+    // --- REAL APPS DATABASE (Categorized & Useful) ---
+    const appDB = [
+        { id: 'telegram', name: 'Telegram Web', icon: 'fa-brands fa-telegram', color: '#26A5E4', url: 'https://web.telegram.org/a/' },
+        { id: 'google', name: 'Google Search', icon: 'fa-brands fa-google', color: '#4285F4', url: 'https://www.google.com/search?igu=1' },
+        { id: 'youtube', name: 'YouTube', icon: 'fa-brands fa-youtube', color: '#FF0000', url: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+        { id: 'calc', name: 'Calculator', icon: 'fa-solid fa-calculator', color: '#f39c12', url: 'https://www.desmos.com/scientific' },
+        { id: 'maps', name: 'Titan Maps', icon: 'fa-solid fa-earth-americas', color: '#2ecc71', url: 'https://www.google.com/maps/embed' },
+        { id: 'code', name: 'Code Editor', icon: 'fa-solid fa-terminal', color: '#f1c40f', url: 'https://onecompiler.com/javascript' },
+        { id: 'music', name: 'Spotify Music', icon: 'fa-brands fa-spotify', color: '#1DB954', url: 'https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGvYBM3M' },
+        { id: 'wiki', name: 'Wikipedia', icon: 'fa-brands fa-wikipedia-w', color: '#ffffff', url: 'https://uz.m.wikipedia.org/' },
+        { id: 'translate', name: 'Translator', icon: 'fa-solid fa-language', color: '#4285F4', url: 'https://www.bing.com/translator' },
+        { id: 'weather', name: 'Weather', icon: 'fa-solid fa-cloud-sun', color: '#3498db', url: 'https://weather.com/' }
+    ];
+
+    // Qolgan 90 ta ilovani generatsiya qilish
+    for(let i=1; i<=90; i++) {
+        appDB.push({
+            id: 'app'+i, name: 'Service '+i, icon: 'fa-solid fa-cube', color: '#7f8c8d', url: 'https://www.bing.com'
+        });
+    }
+
+    window.onload = () => {
+        renderStore();
+        startTime();
+        loadOS();
+    };
+
+    // --- AI CONTROL ---
+    function aiProcess() {
+        const inp = document.getElementById('ai-in');
+        const box = document.getElementById('ai-ms');
+        const val = inp.value.toLowerCase();
+        if(!val) return;
+
+        box.innerHTML += `<div class="ai-msg ai-user">${inp.value}</div>`;
+        let reply = "Kechirasiz, bu buyruqni tushunmadim.";
+
+        const targetApp = appDB.find(a => val.includes(a.name.toLowerCase()) || val.includes(a.id));
+
+        if(val.includes("o'chir") || val.includes("ochir")) {
+            if(targetApp) {
+                uninstallApp(targetApp.id);
+                reply = `${targetApp.name} muvaffaqiyatli o'chirildi.`;
+            }
+        } else if(val.includes("o'rnat") || val.includes("tikla")) {
+            if(targetApp) {
+                installApp(targetApp.id);
+                reply = `${targetApp.name} o'rnatildi va ish stoliga qo'shildi.`;
+            }
+        }
+
+        setTimeout(() => {
+            box.innerHTML += `<div class="ai-msg ai-bot">${reply}</div>`;
+            box.scrollTop = box.scrollHeight;
+        }, 500);
+        inp.value = '';
+    }
+
+    // --- CORE OS FUNCTIONS ---
+    function renderStore() {
+        const grid = document.getElementById('store-content');
+        grid.innerHTML = '';
+        appDB.forEach(app => {
+            const isSet = !!document.querySelector(`.icon[data-id="${app.id}"]`);
+            grid.innerHTML += `
+                <div class="app-card">
+                    <i class="${app.icon}" style="color:${app.color}"></i>
+                    <h4>${app.name}</h4>
+                    <button class="${isSet?'installed':''}" onclick="installApp('${app.id}')">
+                        ${isSet ? 'O\'rnatilgan' : 'Olish'}
+                    </button>
+                </div>`;
+        });
+    }
+
+    function installApp(id, save = true) {
+        if(document.querySelector(`.icon[data-id="${id}"]`)) return;
+        const app = appDB.find(a => a.id === id);
+        
+        // Desktop Icon
+        const icon = document.createElement('div');
+        icon.className = 'icon';
+        icon.dataset.id = id;
+        icon.innerHTML = `<i class="${app.icon}" style="color:${app.color}"></i><span>${app.name}</span>`;
+        icon.ondblclick = () => openApp('win-' + id);
+        document.getElementById('desktop').appendChild(icon);
+
+        // Window Creation
+        const win = document.createElement('div');
+        win.id = 'win-' + id;
+        win.className = 'win';
+        win.style.width = '800px'; win.style.height = '500px'; win.style.top = '100px'; win.style.left = '150px';
+        win.innerHTML = `
+            <div class="win-h" onmousedown="dragWin(event, 'win-${id}')">
+                <span class="win-title">${app.name}</span>
+                <div class="win-ctrl">
+                    <button class="win-dot" style="background:#f1c40f" onclick="toggleMax('win-${id}')"></button>
+                    <button class="win-dot" style="background:#ff5f56" onclick="closeApp('win-${id}')"></button>
+                </div>
+            </div>
+            <div class="win-b"><iframe src="${app.url}" class="app-iframe"></iframe></div>`;
+        document.getElementById('win-layer').appendChild(win);
+
+        if(save) saveOS();
+        renderStore();
+    }
+
+    function uninstallApp(id) {
+        const icon = document.querySelector(`.icon[data-id="${id}"]`);
+        const win = document.getElementById('win-' + id);
+        if(icon) icon.remove();
+        if(win) win.remove();
+        saveOS();
+        renderStore();
+    }
+
+    function openApp(id) {
+        const w = document.getElementById(id);
+        if(w) { w.style.display = 'flex'; w.style.zIndex = ++zIdx; }
+    }
+
+    function closeApp(id) { document.getElementById(id).style.display = 'none'; }
+    function toggleMax(id) { document.getElementById(id).classList.toggle('maximized'); }
+
+    // --- PERSISTENCE ---
+    function saveOS() {
+        const installed = Array.from(document.querySelectorAll('.icon[data-id]')).map(i => i.dataset.id);
+        localStorage.setItem('titan_v9_data', JSON.stringify(installed));
+    }
+
+    function loadOS() {
+        const data = JSON.parse(localStorage.getItem('titan_v9_data')) || ['telegram', 'google', 'calc'];
+        data.forEach(id => installApp(id, false));
+    }
+
+    // --- UI HELPERS ---
+    function dragWin(e, id) {
+        const w = document.getElementById(id);
+        if(w.classList.contains('maximized')) return;
+        w.style.zIndex = ++zIdx;
+        let x = e.clientX - w.offsetLeft, y = e.clientY - w.offsetTop;
+        function mv(ev) { w.style.left = ev.clientX - x + 'px'; w.style.top = ev.clientY - y + 'px'; }
+        document.addEventListener('mousemove', mv);
+        document.onmouseup = () => document.removeEventListener('mousemove', mv);
+    }
+
+    document.oncontextmenu = (e) => {
+        e.preventDefault();
+        const m = document.getElementById('ctx');
+        m.style.display = 'block'; m.style.left = e.clientX + 'px'; m.style.top = e.clientY + 'px';
+    };
+    document.onclick = () => document.getElementById('ctx').style.display = 'none';
+
+    function startTime() {
+        const d = new Date();
+        document.getElementById('clock').innerText = d.toLocaleTimeString();
+        setTimeout(startTime, 1000);
+    }
+</script>
+</body>
+</html>

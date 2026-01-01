@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAKAZ | Shahzod Dev Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline">
+        <span class="cursor-text">VIEW</span>
+    </div>
+
+<div class="top-promo-bar reveal">
+    <p>Qiziqarli videolarimizni ko'ring:</p>
+    <a href="https://www.youtube.com/@shahzod_player-4g" target="_blank" class="promo-link btn-trigger">Shahzod Player</a>
+    <a href="https://www.youtube.com/@Lola-player" target="_blank" class="promo-link btn-trigger">Lola Player</a>
+</div>
+
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+            
+            <section class="hero center">
+                <div class="hero-container">
+                    <h1 class="main-title reveal">ZAKAZ</h1>
+                    <p class="hero-sub reveal">Sifatli kod • Kreativ dizayn • Professional montaj</p>
+                </div>
+                <div class="scroll-down reveal">PASTGA SKROLL ↓</div>
+            </section>
+
+            <section class="services section">
+                <h2 class="label reveal">NIMA XIZMATLAR BOR?</h2>
+                
+                <div class="swiper servicesSwiper reveal">
+                    <div class="swiper-wrapper">
+                        
+                        <div class="swiper-slide view-trigger">
+                            <div class="s-card magnetic">
+                                <div class="s-num">01</div>
+                                <h3>Sayt Yaratish</h3>
+                                <ul>
+                                    <li>Landing Page</li>
+                                    <li>Onlayn Do'kon</li>
+                                    <li>CRM Tizimlar</li>
+                                </ul>
+                                <div class="s-footer">
+                                    <span class="s-price">100k UZS gacha</span>
+                                    <button onclick="order('Sayt')" class="order-btn-mini btn-trigger">ZAKAZ</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide view-trigger">
+                            <div class="s-card magnetic">
+                                <div class="s-num">02</div>
+                                <h3>Grafik Dizayn</h3>
+                                <ul>
+                                    <li>Banner & Avatar</li>
+                                    <li>Logotip Branding</li>
+                                    <li>YouTube Preview</li>
+                                </ul>
+                                <div class="s-footer">
+                                    <span class="s-price">50 000 UZS</span>
+                                    <button onclick="order('Dizayn')" class="order-btn-mini btn-trigger">ZAKAZ</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide view-trigger">
+                            <div class="s-card magnetic">
+                                <div class="s-num">03</div>
+                                <h3>Video Montaj</h3>
+                                <ul>
+                                    <li>Reels & Shorts</li>
+                                    <li>YouTube Montaj</li>
+                                    <li>Color Grade</li>
+                                </ul>
+                                <div class="s-footer">
+                                    <span class="s-price">40 000 UZS</span>
+                                    <button onclick="order('Montaj')" class="order-btn-mini btn-trigger">ZAKAZ</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide view-trigger">
+                            <div class="s-card magnetic">
+                                <div class="s-num">04</div>
+                                <h3>Telegram Botlar</h3>
+                                <ul>
+                                    <li>To'lov Botlari</li>
+                                    <li>Avtomatlashtirish</li>
+                                    <li>API Integratsiya</li>
+                                </ul>
+                                <div class="s-footer">
+                                    <span class="s-price">30k UZS dan</span>
+                                    <button onclick="order('Bot')" class="order-btn-mini btn-trigger">ZAKAZ</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide view-trigger">
+                            <div class="s-card magnetic">
+                                <div class="s-num">05</div>
+                                <h3>SMM Xizmati</h3>
+                                <ul>
+                                    <li>Profil bezash</li>
+                                    <li>Targeting Reklama</li>
+                                    <li>Kontent Reja</li>
+                                </ul>
+                                <div class="s-footer">
+                                    <span class="s-price">Kelishuv asosida</span>
+                                    <button onclick="order('SMM')" class="order-btn-mini btn-trigger">ZAKAZ</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </section>
+
+            <section class="complex-services section">
+                <h2 class="label reveal">MURAKKAB LOYIHALAR</h2>
+                <div class="tabs-container reveal">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active btn-trigger" data-tab="ai">Sun'iy Intellekt</button>
+                        <button class="tab-btn btn-trigger" data-tab="shop">Onlayn Do'kon</button>
+                        <button class="tab-btn btn-trigger" data-tab="montaj">Video Montaj</button>
+                    </div>
+                    <div class="tab-content-wrapper">
+                        <div id="ai" class="tab-content active">
+                            <h3>AI & Maxsus Tizimlar</h3>
+                            <p>Sun'iy intellekt va avtomatlashtirilgan murakkab tizimlarimiz:</p>
+                            <div class="tab-projects-grid">
+                                <a href="../suniy intelect/index.html" class="project-mini-card view-trigger">
+                                    <span>LOCO ⚡</span>
+                                    <h4>suniy intelect</h4>
+                                </a>
+                                <a href="../gspshahzod/index.html" class="project-mini-card view-trigger">
+                                    <span>GSP 🚀</span>
+                                    <h4>gspshahzod</h4>
+                                </a>
+                                    </a>
+                                <a href="../windovs AI/window.html" class="project-mini-card view-trigger">
+                                    <span>Windows AI 🚀</span>
+                                    <h4>gspshahzod</h4>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div id="shop" class="tab-content">
+                            <h3>E-Commerce Yechimlar</h3>
+                            <p>Onlayn savdo va do'kon tizimlari:</p>
+                            <div class="tab-projects-grid">
+                                <a href="../shoop/html/index.html" class="project-mini-card view-trigger">
+                                    <span>🛒</span>
+                                    <h4>shoop</h4>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div id="montaj" class="tab-content">
+                            <h3>Video & Ro'yxatdan O'tish</h3>
+                            <p>Professional montaj va xizmat ko'rsatish loyihalari:</p>
+                            <div class="tab-projects-grid">
+                                <a href="../MANTAJ ROYHATAN OTING/index.html" class="project-mini-card view-trigger">
+                                    <span>🎬</span>
+                                    <h4>MANTAJ ROYHATAN OTING</h4>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="gallery section">
+                <h2 class="label reveal">PREMIUM LOYIHALAR</h2>
+                <div class="swiper gallerySwiper reveal">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide view-trigger"><img src="../img/01.png" alt="Project 1"></div>
+                        <div class="swiper-slide view-trigger"><img src="../img/02.png" alt="Project 2"></div>
+                        <div class="swiper-slide view-trigger"><img src="../img/1.jpg" alt="Project 3"></div>
+                        <div class="swiper-slide view-trigger"><img src="../img/2.jpg" alt="Project 4"></div>
+                        <div class="swiper-slide view-trigger"><img src="../img/0.webp" alt="Project 5"></div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </section>
+
+            <footer class="footer section center">
+                <h2 class="footer-title reveal">LOYIHA BORMIDAMI?</h2>
+                <a href="https://t.me/dasturchi_shahzod1" class="order-btn big-btn btn-trigger magnetic reveal">TELEGRAM ORQALI YOZISH</a>
+                <div class="copy reveal">© 2026 ZAKAZ • Shahzod Dev</div>
+            </footer>
+
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

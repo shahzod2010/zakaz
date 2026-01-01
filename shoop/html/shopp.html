@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOP.CO | Casual</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container nav-flex">
+            <h1 class="logo">SHOP.CO</h1>
+            <nav class="nav-links">
+                <a href="#">Shop <i class="fa-solid fa-chevron-down"></i></a>
+                <a href="#">On Sale</a>
+                <a href="#">New Arrivals</a>
+                <a href="#">Brands</a>
+            </nav>
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search for products...">
+            </div>
+            <div class="icon-group">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <i class="fa-regular fa-circle-user"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="path">Home > <span>Casual</span></div>
+        <div class="main-grid">
+            <aside class="side-panel">
+                <div class="side-head">
+                    <span>Filters</span>
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+                <div class="cat-list">
+                    <div class="cat-item">T-shirts <i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="cat-item">Shorts <i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="cat-item">Shirts <i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="cat-item">Hoodie <i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="cat-item">Jeans <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+                <div class="filter-section">
+                    <div class="sec-title">Price <i class="fa-solid fa-chevron-up"></i></div>
+                    <input type="range" id="priceRange" min="50" max="500" value="200">
+                    <div class="range-vals"><span>$50</span><span id="vMax">$200</span></div>
+                </div>
+                <div class="filter-section">
+                    <div class="sec-title">Colors <i class="fa-solid fa-chevron-up"></i></div>
+                    <div class="color-grid">
+                        <div class="color-c" style="background:#00C12B"></div>
+                        <div class="color-c" style="background:#F50606"></div>
+                        <div class="color-c" style="background:#F5DD06"></div>
+                        <div class="color-c" style="background:#F57906"></div>
+                        <div class="color-c" style="background:#06CAF5"></div>
+                        <div class="color-c active" style="background:#063AF5"></div>
+                        <div class="color-c" style="background:#7D06F5"></div>
+                        <div class="color-c" style="background:#F506A4"></div>
+                        <div class="color-c" style="background:#FFF; border:1px solid #ddd"></div>
+                        <div class="color-c" style="background:#000"></div>
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <div class="sec-title">Size <i class="fa-solid fa-chevron-up"></i></div>
+                    <div class="size-cloud">
+                        <span>XX-Small</span><span>X-Small</span><span>Small</span>
+                        <span>Medium</span><span class="active">Large</span><span>X-Large</span>
+                        <span>XX-Large</span><span>3X-Large</span><span>4X-Large</span>
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <div class="sec-title">Dress Style <i class="fa-solid fa-chevron-up"></i></div>
+                    <div class="cat-list" style="border:none">
+                        <div class="cat-item">Casual <i class="fa-solid fa-chevron-right"></i></div>
+                        <div class="cat-item">Formal <i class="fa-solid fa-chevron-right"></i></div>
+                        <div class="cat-item">Party <i class="fa-solid fa-chevron-right"></i></div>
+                        <div class="cat-item">Gym <i class="fa-solid fa-chevron-right"></i></div>
+                    </div>
+                </div>
+                <a href="you.html"><button class="btn-apply">Apply Filter</button></a>
+            </aside>
+
+            <section class="catalog">
+                <div class="catalog-header">
+                    <h2>Casual</h2>
+                    <div class="sort-text">Showing 1-9 of 100 Products Sort by: <b>Most Popular <i class="fa-solid fa-chevron-down"></i></b></div>
+                </div>
+                <div id="productGrid" class="product-grid"></div>
+                <div class="pagination">
+                    <button class="btn-page" id="prevBtn"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                    <div class="page-numbers" id="pageTabs">
+                        <span class="active">1</span><span>2</span><span>3</span><i>...</i><span>8</span><span>9</span><span>10</span>
+                    </div>
+                    <button class="btn-page" id="nextBtn">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+<footer class="footer">
+    <div class="news-container container">
+        <div class="news-box">
+            <h2 class="news-title">STAY UP TO DATE ABOUT OUR LATEST OFFERS</h2>
+            <div class="news-form">
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email address">
+                </div>
+                <button class="btn-subscribe" id="subscribeBtn">Subscribe to Newsletter</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-main container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h1 class="footer-logo">SHOP.CO</h1>
+                <p class="brand-desc">We have clothes that suits your style and which you're proud to wear. From women to men.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-link active-social"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4 class="links-title">COMPANY</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Works</a></li>
+                    <li><a href="#">Career</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4 class="links-title">HELP</h4>
+                <ul>
+                    <li><a href="#">Customer Support</a></li>
+                    <li><a href="#">Delivery Details</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4 class="links-title">FAQ</h4>
+                <ul>
+                    <li><a href="#">Account</a></li>
+                    <li><a href="#">Manage Deliveries</a></li>
+                    <li><a href="#">Orders</a></li>
+                    <li><a href="#">Payments</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4 class="links-title">RESOURCES</h4>
+                <ul>
+                    <li><a href="#">Free eBooks</a></li>
+                    <li><a href="#">Development Tutorial</a></li>
+                    <li><a href="#">How to - Blog</a></li>
+                    <li><a href="#">Youtube Playlist</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="copyright">Shop.co © 2000-2023, All Rights Reserved</p>
+            <div class="payment-methods">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Visa_2021.svg" alt="Visa">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="Mastercard">               
+                <img src="https://questfcu.com/wp-content/uploads/Apple_Pay_logo.png" alt="Apple Pay">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Pay_Logo_%282020%29.svg" alt="Google Pay">
+            </div>
+        </div>
+    </div>
+</footer>
+    <script src="../js/script.js"></script>
+</body>
+</html>

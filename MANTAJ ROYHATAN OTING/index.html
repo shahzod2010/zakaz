@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>lSH-Cut</title>
+<link rel="shortcut icon" href="img/favicom.ic.png" type="image/x-icon">
+<style>
+  body {
+    margin: 0; padding: 0;
+    background-color: #000;
+    color: #eee;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  /* Banner uslubi */
+  #topBanner {
+    background: #0ff;
+    color: #000;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+  }
+  #topBanner a {
+    color: #000;
+    text-decoration: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: color 0.3s ease;
+  }
+  #topBanner a:hover {
+    color: #0077aa;
+    text-decoration: underline;
+  }
+  #container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #111;
+    border-radius: 12px;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  input, select, button {
+    background: #222;
+    border: 1px solid #444;
+    color: #eee;
+    padding: 8px 12px;
+    margin: 5px 5px 15px 0;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  button:hover, select:hover, input:hover {
+    background: #333;
+    cursor: pointer;
+  }
+  #editorArea {
+    position: relative;
+    width: 800px;
+    height: 450px;
+    margin: 15px auto;
+    background: #222;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 12px #0ff;
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    background: black;
+    filter: none;
+    display: block;
+  }
+  .editable-text {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #0ff;
+    font-weight: 700;
+    font-size: 30px;
+    cursor: move;
+    user-select: text;
+    white-space: nowrap;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: rgba(0, 255, 255, 0.2);
+    transition: all 0.3s ease;
+  }
+  .editable-text[contenteditable="true"] {
+    outline: 2px solid #0ff;
+    background-color: rgba(0, 255, 255, 0.4);
+  }
+
+  /* Effektlar */
+  .sezilarli-ochish {
+    animation: fadeInOut 3s ease-in-out infinite;
+  }
+  @keyframes fadeInOut {
+    0%, 100% {opacity: 0;}
+    50% {opacity: 1;}
+  }
+
+  .siljish {
+    animation: slideLeftRight 3s ease-in-out infinite;
+  }
+  @keyframes slideLeftRight {
+    0%, 100% {transform: translateX(0);}
+    50% {transform: translateX(20px);}
+  }
+
+  .kattalashtirish {
+    animation: zoomInOut 3s ease-in-out infinite;
+  }
+  @keyframes zoomInOut {
+    0%, 100% {transform: scale(1);}
+    50% {transform: scale(1.3);}
+  }
+
+  .aylantirish {
+    animation: rotate360 5s linear infinite;
+  }
+  @keyframes rotate360 {
+    0% {transform: rotate(0deg);}
+    100% {transform: rotate(360deg);}
+  }
+
+  /* Video filtrlar */
+  .filter-grayscale {
+    filter: grayscale(100%);
+  }
+  .filter-sepia {
+    filter: sepia(80%);
+  }
+  .filter-brightness {
+    filter: brightness(1.6);
+  }
+  .filter-contrast {
+    filter: contrast(2);
+  }
+
+  /* 📱 Mobil telefonlar uchun (600px dan kichik) */
+  @media (max-width: 600px) {
+    #container {
+      padding: 10px;
+    }
+    #editorArea {
+      width: 100%;
+      height: 200px;
+    }
+    .editable-text {
+      font-size: 18px;
+    }
+    input, select, button {
+      font-size: 14px;
+      padding: 6px 8px;
+    }
+  }
+
+  /* 💻 Planshetlar uchun (601px - 900px) */
+  @media (min-width: 601px) and (max-width: 900px) {
+    #editorArea {
+      width: 100%;
+      height: 300px;
+    }
+    .editable-text {
+      font-size: 22px;
+    }
+  }
+
+  /* 🖥 Katta ekranlar uchun (900px dan katta) */
+  @media (min-width: 901px) {
+    #editorArea {
+      width: 800px;
+      height: 450px;
+    }
+  }
+
+  /* RO'YXATDAN O'TISH & SALOMLASHUV STIL */
+  #registerSection {
+    margin-top: 40px;
+    padding: 15px;
+    background: #222;
+    border-radius: 12px;
+  }
+  #welcomeSection {
+    margin-top: 40px;
+    padding: 15px;
+    background: #003333;
+    border-radius: 12px;
+    text-align: center;
+  }
+  #welcomeSection h2 {
+    color: #0ff;
+    margin-bottom: 15px;
+  }
+  #logoutBtn {
+    background-color: #0ff;
+    color: #000;
+    font-weight: bold;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  #logoutBtn:hover {
+    background-color: #07a;
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<!-- Yuqori reklama banneri -->
+<div id="topBanner">
+  <a href="https://www.youtube.com/@Lola-player" target="_blank" rel="noopener noreferrer">Lola-player</a>
+  <a href="https://www.youtube.com/@shahzod_player-4g" target="_blank" rel="noopener noreferrer">shahzod_player-4g</a>
+</div>
+
+<div id="container">
+
+  <h1>lSH-Cut ✂️✨</h1>
+
+  <input type="file" id="videoFile" accept="video/*" />
+  <br />
+
+  <label>Video kesish:</label><br />
+  <label>Boshlanish vaqti (soniya): 
+    <input type="number" id="startTime" min="0" step="0.1" value="0" />
+  </label> 
+  <label>Tugash vaqti (soniya): 
+    <input type="number" id="endTime" min="0" step="0.1" value="10" />
+  </label> 
+  <button onclick="setTrim()">Kesishni Qo‘llash</button>
+
+  <br />
+
+  <input type="text" id="textInput" placeholder="Matn kiriting" />
+  <button onclick="addText()">Matn qo'shish</button>
+  <br />
+
+  <select id="effectSelect">
+    <option value="">Matn effektini tanlang</option>
+    <option value="sezilarli-ochish">Sezilarli o‘chish</option>
+    <option value="siljish">Siljish</option>
+    <option value="kattalashtirish">Kattalashtirish</option>
+    <option value="aylantirish">Aylantirish</option>
+  </select>
+  <button onclick="applyEffect()">Effektni qo‘llash</button>
+
+  <br />
+
+  <select id="videoFilterSelect" onchange="applyVideoFilter()">
+    <option value="">Video filtrini tanlang</option>
+    <option value="filter-grayscale">Kulrang</option>
+    <option value="filter-sepia">Sepiya</option>
+    <option value="filter-brightness">Yorqinlik</option>
+    <option value="filter-contrast">Kontrast</option>
+    <option value="">Filtrsiz</option>
+  </select>
+
+  <br />
+
+  <div id="editorArea">
+    <video id="videoPlayer" controls></video>
+  </div>
+
+  <!-- RO'YXATDAN O'TISH FORMASI -->
+  <div id="registerSection">
+    <h2>Ro'yxatdan o'tish</h2>
+    <label for="regUsername">Foydalanuvchi nomi:</label><br />
+    <input type="text" id="regUsername" placeholder="Foydalanuvchi nomi" /><br />
+
+    <label for="regPassword">Parol:</label><br />
+    <input type="password" id="regPassword" placeholder="Parol" /><br />
+
+    <label for="regConfirmPassword">Parolni tasdiqlang:</label><br />
+    <input type="password" id="regConfirmPassword" placeholder="Parolni tasdiqlang" /><br />
+
+    <button onclick="registerUser()">Ro'yxatdan o'tish</button>
+
+    <p id="regMessage" style="color: #0ff; margin-top: 10px;"></p>
+  </div>
+
+  <!-- SALOMLASHUV QISMI (Dastlab yashirin) -->
+  <div id="welcomeSection" style="display:none;">
+    <h2>Xush kelibsiz, <span id="welcomeUsername"></span>!</h2>
+    <button id="logoutBtn" onclick="logoutUser()">Chiqish</button>
+  </div>
+
+</div>
+
+<script>
+  const videoFile = document.getElementById('videoFile');
+  const videoPlayer = document.getElementById('videoPlayer');
+  const editorArea = document.getElementById('editorArea');
+  const textInput = document.getElementById('textInput');
+  const effectSelect = document.getElementById('effectSelect');
+  const videoFilterSelect = document.getElementById('videoFilterSelect');
+  const startTimeInput = document.getElementById('startTime');
+  const endTimeInput = document.getElementById('endTime');
+
+  let videoURL = null;
+
+  videoFile.addEventListener('change', () => {
+    const file = videoFile.files[0];
+    if (!file) return;
+
+    if (videoURL) {
+      URL.revokeObjectURL(videoURL);
+    }
+    videoURL = URL.createObjectURL(file);
+    videoPlayer.src = videoURL;
+    videoPlayer.load();
+
+    videoPlayer.onloadedmetadata = () => {
+      startTimeInput.value = 0;
+      endTimeInput.value = videoPlayer.duration.toFixed(1);
+      videoPlayer.currentTime = 0;
+      videoPlayer.play();
+    };
+  });
+
+  function setTrim() {
+    let start = parseFloat(startTimeInput.value);
+    let end = parseFloat(endTimeInput.value);
+
+    if (isNaN(start) || isNaN(end) || start < 0 || end <= start || end > videoPlayer.duration) {
+      alert('Iltimos, boshlanish va tugash vaqtlarini to‘g‘ri kiriting!');
+      return;
+    }
+
+    videoPlayer.currentTime = start;
+    videoPlayer.play();
+
+    videoPlayer.ontimeupdate = () => {
+      if (videoPlayer.currentTime >= end) {
+        videoPlayer.pause();
+        videoPlayer.ontimeupdate = null;
+      }
+    };
+  }
+
+  function addText() {
+    const val = textInput.value.trim();
+    if (!val) return alert('Iltimos, matn kiriting!');
+    const div = document.createElement('div');
+    div.className = 'editable-text';
+    div.textContent = val;
+    div.style.top = '50px';
+    div.style.left = '50px';
+    div.setAttribute('contenteditable', 'true');
+
+    div.onmousedown = (e) => {
+      let shiftX = e.clientX - div.getBoundingClientRect().left;
+      let shiftY = e.clientY - div.getBoundingClientRect().top;
+
+      function moveAt(pageX, pageY) {
+        let newX = pageX - shiftX - editorArea.getBoundingClientRect().left;
+        let newY = pageY - shiftY - editorArea.getBoundingClientRect().top;
+        if(newX < 0) newX = 0;
+        if(newY < 0) newY = 0;
+        if(newX + div.offsetWidth > editorArea.clientWidth) newX = editorArea.clientWidth - div.offsetWidth;
+        if(newY + div.offsetHeight > editorArea.clientHeight) newY = editorArea.clientHeight - div.offsetHeight;
+        div.style.left = newX + 'px';
+        div.style.top = newY + 'px';
+      }
+
+      function onMouseMove(event) {
+        moveAt(event.pageX, event.pageY);
+      }
+
+      document.addEventListener('mousemove', onMouseMove);
+
+      document.onmouseup = function() {
+        document.removeEventListener('mousemove', onMouseMove);
+        document.onmouseup = null;
+      };
+    };
+
+    editorArea.appendChild(div);
+    textInput.value = '';
+  }
+
+  function applyEffect() {
+    const effect = effectSelect.value;
+    const editableTexts = document.querySelectorAll('.editable-text');
+
+    editableTexts.forEach(el => {
+      el.classList.remove('sezilarli-ochish', 'siljish', 'kattalashtirish', 'aylantirish');
+      if(effect) {
+        el.classList.add(effect);
+      }
+    });
+  }
+
+  function applyVideoFilter() {
+    const filter = videoFilterSelect.value;
+    videoPlayer.className = '';
+    if(filter) {
+      videoPlayer.classList.add(filter);
+    }
+  }
+
+  // RO'YXATDAN O'TISH FUNKSIYASI
+  function registerUser() {
+    const username = document.getElementById('regUsername').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const confirmPassword = document.getElementById('regConfirmPassword').value;
+    const messageElem = document.getElementById('regMessage');
+
+    messageElem.textContent = '';
+
+    if (!username) {
+      alert('Foydalanuvchi nomini kiriting!');
+      return;
+    }
+    if (!password) {
+      alert('Parolni kiriting!');
+      return;
+    }
+    if (password !== confirmPassword) {
+      alert('Parollar mos kelmadi!');
+      return;
+    }
+
+    if (localStorage.getItem('user_' + username)) {
+      alert('Bu foydalanuvchi nomi allaqachon mavjud!');
+      return;
+    }
+
+    // Ma'lumotni localStorage ga yozamiz
+    localStorage.setItem('user_' + username, JSON.stringify({ username, password }));
+    localStorage.setItem('loggedInUser', username); // hozirgi foydalanuvchi
+
+    // Salomlashuvni ko'rsatish va ro'yxatdan o'tish formasi yashirish
+    showWelcome(username);
+  }
+
+  function showWelcome(username) {
+    document.getElementById('registerSection').style.display = 'none';
+    const welcomeSection = document.getElementById('welcomeSection');
+    welcomeSection.style.display = 'block';
+    document.getElementById('welcomeUsername').textContent = username;
+  }
+
+  // Sayt yuklanganda localStorage dan foydalanuvchini tekshirish
+  window.onload = () => {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (loggedInUser) {
+      showWelcome(loggedInUser);
+    }
+  };
+
+  function logoutUser() {
+    localStorage.removeItem('loggedInUser');
+    document.getElementById('welcomeSection').style.display = 'none';
+    document.getElementById('registerSection').style.display = 'block';
+  }
+</script>
+</body>
+</html>

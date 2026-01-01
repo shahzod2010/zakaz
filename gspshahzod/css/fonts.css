@@ -1,0 +1,20 @@
+@font-face {
+    font-family: 'san';
+    src: url('../font/OpenSans-Bold.ttf');
+    font-weight: 700;
+}
+@font-face {
+    font-family: 'san';
+    src: url('../font/OpenSans-SemiBold.ttf');
+    font-weight: 600;
+}
+@font-face {
+    font-family: 'san';
+    src: url('../font/OpenSans-Medium.ttf');
+    font-weight: 500;
+}
+@font-face {
+    font-family: 'san';
+    src: url('../font/OpenSans-Regular.ttf');
+    font-weight: 400;
+}
